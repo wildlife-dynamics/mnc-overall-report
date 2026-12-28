@@ -327,6 +327,7 @@ def build(workflows: Path) -> tuple[str, list[dict]]:
 {refs_yaml(saved)}
       root_path: ${{{{ env.ECOSCOPE_WORKFLOWS_RESULTS }}}}
       time_range: ${{{{ workflow.time_range.return }}}}
+      generated_by: Ecoscope
       filename: mnc_overall_report.docx
 
   - name: MNC overall report file
@@ -381,11 +382,9 @@ requirements:
 
   # The Mara North map layers, the Word template and the report task ship with ext-mnc, with the
   # patrol details, herd-size cluster map and bands.
-  # LOCAL BUILD until ext-mnc 2.0.0 is released: switch the channel to
-  # https://repo.prefix.dev/ecoscope-workflows-custom/ then.
   - name: ecoscope-workflows-ext-mnc
     version: "2.0.0.*"
-    channel: file:///tmp/ecoscope-workflows-custom/release/artifacts/
+    channel: https://repo.prefix.dev/ecoscope-workflows-custom/
 
   # ext-custom needs pydeck 0.9.2, which only conda-forge has; listing it here is what lets the
   # solver take it from conda-forge.
