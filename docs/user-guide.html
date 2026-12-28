@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Guide — MNC Overall Report</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="index.html">MNC Overall Report</a>
+      <nav>
+        <a href="index.html">Overview</a>
+        <a href="user-guide.html" class="active">User Guide</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+        <a href="https://github.com/wildlife-dynamics/mnc-overall-report">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>User Guide</h1>
+    <p class="lede">How to add the MNC Overall Report workflow to Ecoscope, fill in its form, run it, and read and download the dashboard and the Word report.</p>
+
+    <h2 id="need">What you need</h2>
+    <ul>
+      <li>An <strong>EarthRanger data source</strong> for Mara North Conservancy in Ecoscope, with an account that can read what is listed under <a href="#data">The data it reads</a>.</li>
+    </ul>
+
+    <h2 id="load">1. Add the workflow</h2>
+    <p>In Ecoscope, go to <strong>Workflow Templates</strong>, click <strong>Add Workflow Template</strong>, paste this repository's address into <strong>Github Link</strong> and click <strong>Add Template</strong>:</p>
+    <pre><code>https://github.com/wildlife-dynamics/mnc-overall-report.git</code></pre>
+    <p>The template appears in the list as <strong>MNC Overall Report</strong>. Click its card to open the form.</p>
+
+    <h3 id="connection">If you have no EarthRanger data source yet</h3>
+    <p>Go to <strong>Data Sources</strong>, click <strong>Connect</strong> and choose <strong>EarthRanger</strong>:</p>
+    <table>
+      <thead><tr><th>Field</th><th>What to enter</th></tr></thead>
+      <tbody>
+        <tr><td>Data Source Name</td><td>A name you will recognise, e.g. <code>Mara North Conservancy</code></td></tr>
+        <tr><td>EarthRanger URL</td><td>The site's address, e.g. <code>your-site.pamdas.org</code></td></tr>
+        <tr><td>EarthRanger Username</td><td>Your EarthRanger username</td></tr>
+        <tr><td>EarthRanger Password</td><td>Your EarthRanger password</td></tr>
+      </tbody>
+    </table>
+    <p class="note">The username and password are not checked when you save them. A wrong password shows up as an error when the workflow runs.</p>
+
+    <h2 id="configure">2. Fill in the form</h2>
+    <p>The form has five cards. Fields marked <em>required</em> must be filled in.</p>
+    <table>
+      <thead><tr><th>Card</th><th>Field</th><th>Description</th><th>Default</th></tr></thead>
+      <tbody>
+        <tr><td>Workflow Details</td><td>Workflow Name <em>(required)</em></td><td>A name for this run, shown at the top of the dashboard, e.g. <code>MNC report, October 2026</code>.</td><td>&mdash;</td></tr>
+        <tr><td></td><td>Workflow Description</td><td>Optional notes, shown under the name.</td><td>empty</td></tr>
+        <tr><td>Time Range</td><td>Since, Until <em>(required)</em></td><td>The first and last day to report on.</td><td>&mdash;</td></tr>
+        <tr><td></td><td>Timezone</td><td>Choose <code>Africa/Nairobi</code>. Days are counted in this time zone. Left empty, they are counted in UTC (03:00 to 03:00 Nairobi time).</td><td>empty (UTC)</td></tr>
+        <tr><td>Connect to EarthRanger</td><td>Data Source <em>(required)</em></td><td>Your Mara North EarthRanger data source.</td><td>&mdash;</td></tr>
+        <tr><td>Time Period for Charts</td><td>Time Frequency</td><td>The period of the Events Recorded and logistics charts. <strong>Auto</strong> picks it from the span of the events: up to 2 months by day, up to 6 months by week, up to 5 years by month, longer by year.</td><td>Auto</td></tr>
+        <tr><td>Ranger Shifts by Patrol Purpose</td><td>Categories</td><td>Tick the patrol purposes to count shifts for. The table gets a column for each, plus the total.</td><td>Night, Joint</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="run">3. Run it</h2>
+    <p>Click <strong>Submit</strong>. The workflow fetches the weather readings, patrols and events in the time range, works out each section as its own MNC report does, saves every table, map and chart, fills the Word report and builds the dashboard.</p>
+    <p class="note">The longest part is fetching each patrol's track, about 2 seconds a patrol. A month of Mara North's data takes a few minutes; a year can take most of an hour.</p>
+
+    <h3 id="data">The data it reads</h3>
+    <table>
+      <thead><tr><th>Section</th><th>From EarthRanger</th></tr></thead>
+      <tbody>
+        <tr><td>Weather</td><td>The observations of the weather stations in the <code>ER2ER - From GMMF</code> subject group</td></tr>
+        <tr><td>Patrol effort</td><td>Patrols and their tracks; the <code>patrol_info</code> and <code>patrol_information</code> forms; every event, for the Events Recorded chart</td></tr>
+        <tr><td>Livestock monitoring</td><td><code>mobile_boma_rep</code>, <code>cattle_count</code>, <code>livestock_predation_rep</code>, <code>illegal_grazing_rep</code></td></tr>
+        <tr><td>Wildlife monitoring</td><td><code>snare_rep</code>, <code>fire_rep</code>, <code>wildlife_carcass_rep</code>, <code>wildlife_injury_rep</code>, <code>wildlife_treatment_rep</code>, <code>elephant_sighting_rep</code>, <code>buffalo_sighting_rep</code>, <code>lion_sighting_rep</code>, <code>leopardsightingrep</code>, <code>cheetah_sighting_rep</code>, <code>giraffe_sighting</code>, <code>hartebeest_sighting</code>, <code>rhino_sighting_rep</code></td></tr>
+        <tr><td>Logistics</td><td><code>balloon_landing</code>, <code>airstrip_operations</code>, <code>airstrip_maintenance</code></td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="results">4. Read the dashboard</h2>
+    <p>The dashboard has 57 widgets, section by section in the order of the Word report. Each section is the dashboard of its own MNC report; their guides explain every map, chart and table:</p>
+    <table>
+      <thead><tr><th>Section</th><th>Widgets</th><th>Explained in</th></tr></thead>
+      <tbody>
+        <tr><td>Weather</td><td>8</td><td><a href="https://wildlife-dynamics.github.io/mnc-weather-report/">MNC Weather Report</a></td></tr>
+        <tr><td>Patrol effort</td><td>10</td><td><a href="https://wildlife-dynamics.github.io/mnc-patrol-effort/user-guide.html">MNC Patrol Effort User Guide</a></td></tr>
+        <tr><td>Livestock monitoring</td><td>8</td><td><a href="https://wildlife-dynamics.github.io/mnc-livestock-report/">MNC Livestock Report</a></td></tr>
+        <tr><td>Wildlife monitoring</td><td>23</td><td><a href="https://wildlife-dynamics.github.io/mnc-wildlife-report/user-guide.html">MNC Wildlife Report User Guide</a></td></tr>
+        <tr><td>Logistics</td><td>8</td><td><a href="https://wildlife-dynamics.github.io/mnc-logistics-report/">MNC Logistics Report</a></td></tr>
+      </tbody>
+    </table>
+    <p>A section with nothing recorded in the time range leaves its widgets empty; the rest of the report still runs.</p>
+
+    <h2 id="word">5. The Word report</h2>
+    <figure>
+      <img src="assets/word-report.png" alt="Three pages of the Word report: the cover, the weather charts and the logistics tables" />
+      <figcaption>The cover, the weather charts and the logistics tables, from made-up data.</figcaption>
+    </figure>
+    <p><code>mnc_overall_report.docx</code> is the first file in the dashboard's Files list. It is Mara North's own report template, filled in:</p>
+    <ul>
+      <li>The <strong>cover</strong> gives the period and the date the report was made.</li>
+      <li>The <strong>tables</strong> are the dashboard's tables: patrol coverage by conservancy, patrols by purpose, patrol effort by ranger, cattle counts, livestock predation events, wildlife incidents per type, cheetah sightings per individual, balloon landings, airstrip clients and airstrip maintenance.</li>
+      <li>The <strong>maps and charts</strong> are the dashboard's PNG files, fitted to the page width.</li>
+      <li>The <strong>numbers in the text</strong> come from the same tables: patrols, hours, distance and average speed per transport (the distance over the time, not an average of speeds), the share of Mara North patrolled, events recorded, boma movements, predation events, incidents, and each species' sightings with the three most-seen lion prides, leopards and cheetahs (Unknown left out).</li>
+    </ul>
+    <p>A few parts of the template are not filled:</p>
+    <ul>
+      <li>It has no place for the <strong>relative humidity</strong> chart; that chart is on the dashboard only.</li>
+      <li>The <strong>Summary of details</strong> column of the wildlife incidents table has no field in the template. The dashboard's Wildlife Incidents table has each incident's details.</li>
+      <li><strong>Airline complaints</strong> stay empty: no MNC report records them.</li>
+      <li>The <strong>table of contents</strong> keeps the template's page numbers. In Word, right-click it and choose <strong>Update Field</strong> to renumber it.</li>
+    </ul>
+    <p>The cheetah table's <strong># Observations (%)</strong> shows each individual's sightings and their share of all cheetah sightings, e.g. <code>8 (27%)</code>. A section with nothing recorded leaves its tables empty and its pictures out.</p>
+
+    <h2 id="downloads">6. Download the results</h2>
+    <ul>
+      <li><strong>From a table:</strong> each table has a download button in its widget, which saves the table as a CSV.</li>
+      <li><strong>From the Files list:</strong> the dashboard lists the Word report, every table as a CSV and every map and chart as a PNG image (60 files), in the order of the dashboard. Click a file to download it. The file names are the five reports' own, listed in their guides.</li>
+    </ul>
+
+    <h2 id="problems">7. If something goes wrong</h2>
+    <p>See <a href="troubleshooting.html">Troubleshooting</a>.</p>
+  </main>
+
+  <footer class="site-footer">
+    <p>MNC Overall Report &middot; <a href="https://github.com/wildlife-dynamics/mnc-overall-report">wildlife-dynamics/mnc-overall-report</a> on GitHub</p>
+  </footer>
+</body>
+</html>

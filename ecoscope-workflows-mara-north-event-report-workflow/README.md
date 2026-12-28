@@ -5,35 +5,23 @@
 
 ```yaml
 # fingerprint:
-artifacts_sha256_basic: 4f6026d78123bcadd025f3a2125fe0764fb62f52af4a118dbc461877f2f7ea36
-artifacts_sha256_strict: 4952c918d0fb4a341e1feae64af28b7b8d2609c4ec34ff9568a63dd37877c791
+artifacts_sha256_basic: 43b3bc1c784554d7768cf341f6f414631131d61fdc4509d4d895b1d7dfc15763
+artifacts_sha256_strict: 406910529b08570681228ca026e933f93aba38e5343381b2dc48d29f084b44df
 installed_requirements:
 - channel: https://repo.prefix.dev/ecoscope-workflows/
   name: ecoscope-platform
-  version: {version: ==2.15.1}
+  version: {version: ==2.52.0}
 - channel: https://repo.prefix.dev/ecoscope-workflows-custom/
   name: ecoscope-workflows-ext-custom
-  version: {version: ==0.1.0rc14}
-- channel: https://repo.prefix.dev/ecoscope-workflows-custom/
-  name: ecoscope-workflows-ext-ste
-  version: {version: ==0.0.0rc1}
-- channel: https://repo.prefix.dev/ecoscope-workflows-custom/
-  name: ecoscope-workflows-ext-wwf-virunga
-  version: {version: ==0.0.0rc9}
-- channel: https://repo.prefix.dev/ecoscope-workflows-custom/
-  name: ecoscope-workflows-ext-big-life
-  version: {version: ==1.0.1}
-- channel: https://repo.prefix.dev/ecoscope-workflows-custom/
+  version: {version: ==0.4.2}
+- channel: file:///tmp/ecoscope-workflows-custom/release/artifacts/
   name: ecoscope-workflows-ext-mnc
-  version: {version: ==1.0.6}
+  version: {version: ==2.0.0}
 - channel: conda-forge
   name: pydeck
   version: {version: ==0.9.2}
-- channel: conda-forge
-  name: opentelemetry-sdk
-  version: {version: ==1.45.1}
-params_sha256: 0e3b856bfa70a52b3cf3930ff0cbbcd18c09de3686447fc5394c26f0bee7c1d2
-spec_sha256: 984249a08d3ff5e4143d070f4b916e0b63487f76b29962a5d7322acab6c97c89
+params_sha256: 55f8064ef6902f97c370952bfe3c0938104318114370cfd326a52c55e344f30a
+spec_sha256: 2115899c94d03ebace22390cae29ebf1b1d35a31487ce1e6e2fda60d75ab7de2
 
 ```
 
