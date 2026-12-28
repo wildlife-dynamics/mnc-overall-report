@@ -17332,6 +17332,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             ],
             root_path=os.environ["ECOSCOPE_WORKFLOWS_RESULTS"],
             time_range=time_range,
+            generated_by="Ecoscope",
             filename="mnc_overall_report.docx",
             **(params.get("mnc_word_report") or {}),
         )
