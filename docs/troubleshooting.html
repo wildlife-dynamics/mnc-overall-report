@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Troubleshooting — MNC Overall Report</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="index.html">MNC Overall Report</a>
+      <nav>
+        <a href="index.html">Overview</a>
+        <a href="user-guide.html">User Guide</a>
+        <a href="troubleshooting.html" class="active">Troubleshooting</a>
+        <a href="https://github.com/wildlife-dynamics/mnc-overall-report">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Troubleshooting</h1>
+    <p class="lede">Problems you may meet when running or changing the MNC Overall Report workflow, and what to do about each. For a problem inside one section, see that report's own Troubleshooting page too. If yours is not here, open an issue on <a href="https://github.com/wildlife-dynamics/mnc-overall-report/issues">GitHub</a>.</p>
+
+    <h2>Running the workflow</h2>
+
+    <div class="error-block">
+      <p class="symptom">The run fails with an EarthRanger error, or times out</p>
+      <p>Check the data source's address, username and password (see <a href="user-guide.html#connection">the User Guide</a>), and that you can sign in to the same EarthRanger site in a browser with them. Passwords are not checked when a data source is saved, so a wrong one only shows up when a workflow runs. The account also needs permission to read the patrols, the weather stations and the event types listed in <a href="user-guide.html#data">the User Guide</a>.</p>
+    </div>
+
+    <div class="error-block">
+      <p class="symptom">The run takes a long time</p>
+      <p>Each patrol's track is fetched on its own, about 2 seconds a patrol, so a year of patrols can take most of an hour. For a quick look at one section, run that section's own MNC report instead.</p>
+    </div>
+
+    <div class="error-block">
+      <p class="symptom">A section of the dashboard is empty</p>
+      <p>Nothing of that kind was recorded in the time range, or the account can't read it. The other sections still run, and the Word report leaves that section's tables empty and its pictures out.</p>
+    </div>
+
+    <h2>The Word report</h2>
+
+    <div class="error-block">
+      <p class="symptom">The Word report has no relative humidity chart</p>
+      <p>Mara North's template has no place for it. The chart is on the dashboard and in the Files list as <code>relative_humidity_readings_over_time.png</code>.</p>
+    </div>
+
+    <div class="error-block">
+      <p class="symptom">The "Summary of details" column is empty</p>
+      <p>The template has no field in that column. Each incident's details are in the dashboard's Wildlife Incidents table and in <code>wildlife_incidents.csv</code>.</p>
+    </div>
+
+    <div class="error-block">
+      <p class="symptom">The table of contents has the wrong page numbers</p>
+      <p>Word does not renumber it by itself. Right-click the table of contents and choose <strong>Update Field</strong>, then <strong>Update entire table</strong>.</p>
+    </div>
+
+    <div class="error-block">
+      <p class="symptom">A number in the text reads 0 or N/A</p>
+      <p>The table it comes from is empty for the period: no patrols of that transport, or no named prides or individuals seen (Unknown is left out of the most-seen lists).</p>
+    </div>
+
+    <div class="error-block">
+      <p class="symptom">The maps in the Word report are less sharp than on the dashboard</p>
+      <p>Pictures are fitted to the page width, about 1,700 pixels across, with the satellite maps saved as JPEG, so the document stays near 12 MB (5 MB of it the template's fonts). The full-size PNGs are in the Files list.</p>
+    </div>
+
+    <h2>Changing the workflow</h2>
+    <p>These apply when you change the workflow and open a pull request.</p>
+
+    <div class="error-block">
+      <p class="symptom">A change to <code>spec.yaml</code> disappeared</p>
+      <p><code>spec.yaml</code> and <code>layout.json</code> are generated from the five MNC reports by <code>dev/build_spec.py</code>. Make the change in the report it belongs to, then rebuild and recompile:</p>
+      <pre><code>python dev/build_spec.py
+pixi run --manifest-path pixi.toml --locked bash -c "./dev/recompile.sh --update"</code></pre>
+    </div>
+
+    <div class="error-block">
+      <p class="symptom"><code>build_spec.py</code> stops with "layout.json does not match its widgets"</p>
+      <p>One of the five reports changed its dashboard widgets without updating its <code>layout.json</code>. Fix that report's layout first.</p>
+    </div>
+
+    <div class="error-block">
+      <p class="symptom"><code>Generated files differ from committed files</code></p>
+      <p>The generated package is out of step with <code>spec.yaml</code>. Recompile and commit the result (command above).</p>
+    </div>
+
+    <div class="error-block">
+      <p class="symptom"><code>VERSION.yaml (...) must be greater than main branch (...)</code></p>
+      <p>Raise the version in <code>ecoscope-workflows-mara-north-event-report-workflow/VERSION.yaml</code> above the one on <code>main</code>. <code>--update</code> raises it on every compile; check it before committing so one change is one version.</p>
+    </div>
+
+    <div class="error-block">
+      <p class="symptom"><code>lock file not up-to-date with the workspace</code></p>
+      <p>CI runs pixi 0.80. A newer pixi rewrites <code>pixi.lock</code> in a way 0.80 rejects. Lock with the same version:</p>
+      <pre><code>pixi exec --spec "pixi==0.80.0" -- pixi lock --manifest-path pixi.toml</code></pre>
+    </div>
+
+    <div class="error-block">
+      <p class="symptom">The <code>mock</code> case fails with "mock data missing"</p>
+      <p>The made-up data is read from <code>dev/mock-io/</code>, gathered from the five reports' own mock files. Rebuild theirs, then:</p>
+      <pre><code>pixi run --manifest-path ecoscope-workflows-mara-north-event-report-workflow/pixi.toml \
+    python dev/fixtures/build_mock_fixtures.py</code></pre>
+    </div>
+
+    <div class="error-block">
+      <p class="symptom">A case passes locally but CI skips it</p>
+      <p>CI runs the mock cases only (<code>--mock-only</code>), on Linux, macOS and Windows; it holds no EarthRanger credentials. The <code>mnc-live</code> case reads Mara North's real data and is for checks on your own machine.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>MNC Overall Report &middot; <a href="https://github.com/wildlife-dynamics/mnc-overall-report">wildlife-dynamics/mnc-overall-report</a> on GitHub</p>
+  </footer>
+</body>
+</html>
