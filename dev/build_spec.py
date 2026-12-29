@@ -383,7 +383,7 @@ requirements:
   # The Mara North map layers, the Word template and the report task ship with ext-mnc, with the
   # patrol details, herd-size cluster map and bands.
   - name: ecoscope-workflows-ext-mnc
-    version: "2.0.0.*"
+    version: "2.0.1.*"
     channel: https://repo.prefix.dev/ecoscope-workflows-custom/
 
   # ext-custom needs pydeck 0.9.2, which only conda-forge has; listing it here is what lets the
